@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Rahasia 🔐</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e3a8a, #7f1d1d);
+        color: white;
+        text-align: center;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: rgba(255,255,255,0.08);
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+        color: #93c5fd;
+    }
+
+    input, textarea {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    textarea {
+        height: 100px;
+        resize: none;
+    }
+
+    button {
+        background: #7f1d1d;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #991b1b;
+    }
+
+    .output {
+        margin-top: 20px;
+        background: rgba(255,255,255,0.1);
+        padding: 15px;
+        border-radius: 10px;
+        min-height: 60px;
+        font-size: 18px;
+        word-wrap: break-word;
+    }
+
+    .emoji {
+        font-size: 28px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Pesan Rahasia</h1>
+    <p>Ketik pesan rahasiamu di bawah 👇</p>
+
+    <textarea id="secretInput" placeholder="Tulis pesan rahasia..."></textarea>
+
+    <div class="output" id="encryptedOutput">
+        Pesan terenkripsi akan muncul di sini 🔒
+    </div>
+
+    <p>Masukkan kata kunci untuk membuka pesan:</p>
+    <input type="password" id="keyInput" placeholder="Masukkan kata kunci">
+
+    <br>
+    <button onclick="decryptMessage()">Buka Pesan</button>
+
+    <div class="output" id="decryptedOutput"></div>
+</div>
+
+<script>
+let originalMessage = "";
+
+const secretInput = document.getElementById("secretInput");
+const encryptedOutput = document.getElementById("encryptedOutput");
+
+const emojis = ["🔒","🔐","🗝️","❌","⚠️","🕵️","🤫"];
+
+secretInput.addEventListener("input", function() {
+    originalMessage = this.value;
+    let encrypted = "";
+
+    for(let i = 0; i < this.value.length; i++) {
+        encrypted += emojis[Math.floor(Math.random() * emojis.length)];
+    }
+
+    encryptedOutput.innerHTML = encrypted || "Pesan terenkripsi akan muncul di sini 🔒";
+});
+
+function decryptMessage() {
+    const key = document.getElementById("keyInput").value;
+    const output = document.getElementById("decryptedOutput");
+
+    if(key === "cewek cantik") {
+        output.innerHTML = "✅ Pesan Asli:<br><b>" + originalMessage + "</b>";
+    } else {
+        output.innerHTML = "❌ Kata kunci salah! Pesan tetap terkunci 🔐";
+    }
+}
+</script>
+
+</body>
+</html>
